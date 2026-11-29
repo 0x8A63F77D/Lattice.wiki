@@ -35,4 +35,4 @@ Noto Sans CJK SC 与 Noto Sans SC 的度量逐位相同（本机用官方 Subset
 - macOS 的系统 CJK 字体（PingFang）：`GlyphTypeface.PlatformTypeface.TryGetStream` 给出的流，`SKTypeface.FromData` 在 index 0 就返回 null。只能走 `SKFontManager.MatchFamily`，并且要求族名和字重、宽度、斜体完全相等才接受。
 - macOS 的 `.AppleSystemUIFont`：Avalonia 报的族名是 `System Font`，流里的族名是 `.SF NS`，严格匹配对不上。它只是探针行，不作为闸门。
 - `dotnet test` 的工作目录是测试 bin 目录，环境变量里的相对路径会让测试写出的文件到不了上传步骤，CI 里要用绝对路径。
-- Windows 和 Ubuntu 的 CI 镜像里有 YaHei / DejaVu Sans，macOS 的 `PingFang.ttc` 在 runner 上存在，不需要额外安装（Ubuntu 的 CJK 除外）。
+- 镜像里已有的字体：Windows 有 YaHei 和 YaHei UI，Ubuntu 有 DejaVu Sans 和 Liberation Sans，macOS 有 PingFang SC（族在系统字体集合里）。Ubuntu 的 CJK 例外，要自己装。
